@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Safe Bridge Pathway — demo prototype</title>
+<meta name="description" content="Demo prototype of Safe Bridge, an early mental health support and referral pathway for young adults in Zimbabwe.">
+<link rel="icon" href="logo.jpg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="demo-bar" role="note">Demo prototype. Nothing here is a real service, real AI or clinical advice. Please don’t enter real personal information.</div>
+
+<header class="top">
+  <a class="brand" href="#home"><img src="logo.jpg" alt="" width="40" height="40"><span>Safe Bridge</span></a>
+  <nav aria-label="Main">
+    <a href="#home" data-nav="home">Home</a>
+    <a href="#checkin" data-nav="checkin">Check-in</a>
+    <a href="#chat" data-nav="chat">Chat</a>
+    <a href="#support" data-nav="support">Find support</a>
+    <a href="#followup" data-nav="followup">Follow-up</a>
+  </nav>
+  <button class="sos" id="sosBtn" type="button">Need help now?</button>
+</header>
+
+<ol class="journey" aria-label="Your journey">
+  <li data-step="home">Discover</li><li data-step="checkin">Check-in &amp; consent</li><li data-step="chat">Guided support</li><li data-step="support">Human referral</li><li data-step="followup">Follow-through</li>
+</ol>
+
+<main id="main" tabindex="-1">
+
+<!-- HOME -->
+<section id="home" class="view">
+  <div class="hero">
+    <h1>You don’t have to work out where to start.</h1>
+    <p class="lead">Safe Bridge is a private first step for young adults in Zimbabwe. Check in, get gentle guidance, and be connected to a real person when you want one.</p>
+    <div class="row"><a class="btn primary" href="#checkin">Get started</a><a class="btn ghost" href="#support">See support options</a></div>
+    <p class="note">AI gives guidance, not diagnosis. It never replaces professional care.</p>
+  </div>
+  <h2>Three ways in</h2>
+  <div class="grid3">
+    <article class="card peach"><h3>AI Messenger</h3><p>Chat for first guidance, self-help ideas and help finding services.</p><a class="btn small" href="#chat">Try the demo chat</a></article>
+    <article class="card lav"><h3>USSD &amp; call line</h3><p>For basic phones, low data or when you’d rather hear a voice.</p><button class="btn small" data-modal="ussd" type="button">See USSD simulation</button></article>
+    <article class="card mint"><h3>Website &amp; chatbot</h3><p>This site: information, a private check-in and a map of who can help.</p><a class="btn small" href="#checkin">Start check-in</a></article>
+  </div>
+  <h2>How the pathway works</h2>
+  <div class="levels">
+    <div class="lvl l0"><b>Level 0</b> Self-help &amp; information</div>
+    <div class="lvl l1"><b>Level 1</b> Peer Navigator, university counsellors, community programmes</div>
+    <div class="lvl l2"><b>Level 2</b> Local clinics and GPs</div>
+    <div class="lvl l3"><b>Level 3</b> Specialists</div>
+    <div class="lvl le"><b>Emergency lane</b> A human responder takes over. AI stops.</div>
+  </div>
+</section>
+
+<!-- CHECK-IN -->
+<section id="checkin" class="view" hidden>
+  <h1>Wellbeing check-in</h1>
+  <div id="consentBox" class="panel">
+    <h2>Before we begin</h2>
+    <p>This takes about two minutes. It is not a test and cannot diagnose anything.</p>
+    <form id="consentForm">
+      <label class="check"><input type="checkbox" required> I understand this is a <b>demo</b> and the AI gives guidance only, not diagnosis or treatment.</label>
+      <label class="check"><input type="checkbox" required> I understand that if I may be at risk, a <b>human</b> will be brought in.</label>
+      <label class="check"><input type="checkbox" required> I agree my answers stay <b>on this page only</b>. Nothing is saved or sent.</label>
+      <button class="btn primary" type="submit">I agree, continue</button>
+    </form>
+  </div>
+  <div id="quizBox" class="panel" hidden>
+    <p class="progress" id="qProgress"></p>
+    <form id="quizForm"><fieldset><legend id="qText"></legend><div id="qOpts" class="opts"></div></fieldset>
+      <div class="row"><button class="btn ghost" type="button" id="qBack">Back</button><button class="btn primary" type="submit" id="qNext">Next</button></div>
+    </form>
+  </div>
+  <div id="resultBox" class="panel" hidden></div>
+</section>
+
+<!-- CHAT -->
+<section id="chat" class="view" hidden>
+  <h1>AI support chat</h1>
+  <p class="banner">Demo only. This is a scripted chatbot with pre-written replies. It is not a real AI or a clinical service.</p>
+  <div class="chatwrap">
+    <div id="log" class="log" role="log" aria-live="polite"></div>
+    <div id="quick" class="quick"></div>
+    <form id="chatForm" class="compose"><label for="msg" class="sr">Message</label><input id="msg" autocomplete="off" placeholder="Type here (demo, avoid real details)" maxlength="200"><button class="btn primary" type="submit">Send</button></form>
+  </div>
+</section>
+
+<!-- SUPPORT -->
+<section id="support" class="view" hidden>
+  <h1>Find support</h1>
+  <p class="lead small">Sample providers for illustration only. A Navigator would help match you by language, gender preference and accessibility, so you never retell your story.</p>
+  <div class="chips" id="chips" role="group" aria-label="Filter"></div>
+  <div class="grid3" id="providers"></div>
+</section>
+
+<!-- FOLLOW-UP -->
+<section id="followup" class="view" hidden>
+  <h1>Follow-up</h1>
+  <div class="panel">
+    <h2>Your follow-up choices</h2>
+    <label class="switch"><input type="checkbox" id="f72"> <span>Check in after 72 hours</span></label>
+    <label class="switch"><input type="checkbox" id="f2w"> <span>Check in after 2 weeks</span></label>
+    <p class="note">You choose, and you can turn this off at any time. In this demo, no messages are sent.</p>
+    <button class="btn small" id="previewCheck" type="button">Preview a check-in message</button>
+    <div id="checkPrev" class="sms" hidden></div>
+  </div>
+  <h2>Referral tracker</h2>
+  <div id="refs"></div>
+  <button class="btn ghost" id="resetDemo" type="button">Reset demo</button>
+</section>
+</main>
+
+<footer class="foot"><p>Safe Bridge Pathway · Build Health Global Virtual Summit 2026 · Squad Coral, Case Study 4. Demo prototype with illustrative data.</p></footer>
+
+<dialog id="sosDlg" aria-labelledby="sosT">
+  <h2 id="sosT">Get a human now</h2>
+  <p>If you or someone else is in danger, contact your local emergency services or go to the nearest hospital.</p>
+  <p class="warn">Demo: this prototype does not place calls. In the pilot, this button would connect you to an on-call human responder (target response: 15 minutes). Add your verified local emergency numbers here before any real use.</p>
+  <p>If you’re with someone you trust, tell them how you feel and ask them to stay with you.</p>
+  <form method="dialog"><button class="btn primary">Close</button></form>
+</dialog>
+
+<dialog id="ussdDlg" aria-labelledby="ussT">
+  <h2 id="ussT">USSD simulation</h2>
+  <pre class="phone" id="ussd" aria-live="polite"></pre>
+  <div class="row" id="ussdKeys"></div>
+  <form method="dialog"><button class="btn ghost">Close</button></form>
+</dialog>
+
+<dialog id="refDlg" aria-labelledby="refT">
+  <h2 id="refT">Request a referral</h2>
+  <p id="refFor" class="note"></p>
+  <form id="refForm">
+    <label>Preferred language<select id="rLang"><option>English</option><option>Shona</option><option>Ndebele</option></select></label>
+    <label>How should we reach you?<select id="rHow"><option>SMS</option><option>WhatsApp</option><option>Voice call</option><option>In person</option></select></label>
+    <label class="check"><input type="checkbox" required> I agree to a Navigator sharing my request with this provider (simulated).</label>
+    <p class="note">No contact details are needed in this demo.</p>
+    <div class="row"><button class="btn primary" type="submit">Send request</button><button class="btn ghost" type="button" id="refCancel">Cancel</button></div>
+  </form>
+</dialog>
+
+<script src="script.js"></script>
+</body>
+</html>
