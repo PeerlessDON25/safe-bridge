@@ -72,12 +72,12 @@ function result() {
 }
 
 /* ---------- Chat (scripted demo) ---------- */
-const CRISIS = /suicid|kill myself|end my life|harm myself|hurt myself|want to die|being abused|hurting me|unsafe|help now|overdose/i;
+const CRISIS = /suicide|kill myself|end my life|harm myself|hurt myself|want to die|being abused|hurting me|unsafe|help now|overdose/i;
 const TIPS = {
   stress: ['That sounds like a lot to carry. Many young people feel this way, and it’s okay to say so.\n\nA few ideas people find helpful: write down what is in your control and what isn’t, take a short walk, or break one task into a 10-minute step.', ['Try a breathing exercise', 'Talk to a person', 'Find support near me']],
   sleep: ['Poor sleep is really common when life is stressful.\n\nSome general ideas: keep a regular wake-up time, put your phone away 30 minutes before bed, and write tomorrow’s worries on paper so your mind can rest.\n\nIf it keeps going, a clinic or GP can look at it properly.', ['Try a breathing exercise', 'Find support near me']],
   low: ['Thank you for sharing that. Feeling low is not a weakness, and you don’t have to handle it alone.\n\nSmall steps can help: message someone you trust, get some daylight, eat something. If it stays heavy, speaking to a person is a good next step.', ['Talk to a person', 'Try a grounding exercise', 'Find support near me']],
-  breathe: ['Let’s slow down together:\n1. Breathe in through your nose for 4.\n2. Hold for 4.\n3. Breathe out slowly for 6.\nRepeat five times. Stop if you feel dizzy.', ['I feel a bit calmer', 'Talk to a person']],
+  breathe: ['Let’s slow down together:\n1. Breathe in through your nose.\n2. Hold for some time.\n3. Breathe out slowly after.\nRepeat five times. Stop if you feel dizzy.', ['I feel a bit calmer', 'Talk to a person']],
   ground: ['A grounding exercise: name 5 things you can see, 4 you can touch, 3 you can hear, 2 you can smell and 1 you can taste.', ['I feel a bit calmer', 'Talk to a person']],
   person: ['Of course. In the real service, a Peer Navigator would call you back within 24 hours and make a warm handoff so you never retell your story.\n\nIn this demo, you can try the referral step.', ['Find support near me', 'Back to start']],
   find: ['I can show you counsellors, community programmes, clinics and specialists. A Navigator helps match language and access needs.', ['Open Find support', 'Back to start']],
@@ -92,7 +92,7 @@ function quick(list) {
 function reply(key) { const [t, q] = TIPS[key]; setTimeout(() => { add(t, 'bot'); quick(q); }, 450); }
 function startChat() {
   if (S.chatStarted) return; S.chatStarted = true;
-  add('Demo mode. You’re chatting with a scripted example, not a real AI or clinician.', 'sys');
+  add('You’re chatting with a scripted example, not a real AI or clinician.', 'sys');
   if (S.level === 'emergency') return lockChat();
   reply('start');
 }
@@ -109,22 +109,22 @@ function handle(text) {
   const k = MAP[text];
   if (k) return reply(k);
   const l = text.toLowerCase();
-  const m = /stress|exam|money|work|anx|worr|pressure/.test(l) ? 'stress' : /sleep|tired|insomnia/.test(l) ? 'sleep' : /sad|low|down|lonely|alone|empty/.test(l) ? 'low' : /person|counsel|talk|human/.test(l) ? 'person' : null;
+  const m = /stress|exam|money|work|anxiety|worry|pressure/.test(l) ? 'stress' : /sleep|tired|insomnia/.test(l) ? 'sleep' : /sad|low|down|lonely|alone|empty/.test(l) ? 'low' : /person|counsel|talk|human/.test(l) ? 'person' : null;
   if (m) return reply(m);
-  setTimeout(() => { add('Thanks for telling me. I only have a few demo topics, so I can’t respond to that properly. A real person can.', 'bot'); quick(['I’m feeling stressed', 'I can’t sleep', 'I feel low', 'Talk to a person']); }, 450);
+  setTimeout(() => { add('Thanks for telling me. I only have a few sample topics, so I can’t respond to that properly. A real person can.', 'bot'); quick(['I’m feeling stressed', 'I can’t sleep', 'I feel low', 'Talk to a person']); }, 450);
 }
 $('#chatForm').onsubmit = e => { e.preventDefault(); const v = $('#msg').value.trim(); if (v) { $('#msg').value = ''; handle(v); } };
 
 /* ---------- Find support ---------- */
 const PROV = [
-  ['University Counselling Centre (sample)', 'Level 1', 'university', 'Free, confidential counselling for students.', 'English, Shona'],
-  ['Campus Peer Support Circle (sample)', 'Level 1', 'community', 'Trained peers, group sessions and listening.', 'English, Shona, Ndebele'],
-  ['Neighbourhood Wellbeing Programme (sample)', 'Level 1', 'community', 'Community-based talk sessions near you.', 'Shona, Ndebele'],
-  ['Suburb Health Clinic (sample)', 'Level 2', 'clinic', 'Primary care nurse review and medical questions.', 'English, Shona'],
-  ['Family GP Practice (sample)', 'Level 2', 'gp', 'General practitioner appointments.', 'English'],
-  ['Specialist Mental Health Service (sample)', 'Level 3', 'specialist', 'Psychologists and psychiatrists, by step-up referral.', 'English']
+  ['University Counselling Centre (sample)', 'Level One', 'university', 'Free, confidential counselling for students.', 'English, Shona'],
+  ['Campus Peer Support Circle (sample)', 'Level One', 'community', 'Trained peers, group sessions and listening.', 'English, Shona, Ndebele'],
+  ['Neighbourhood Wellbeing Programme (sample)', 'Level One', 'community', 'Community-based talk sessions near you.', 'Shona, Ndebele'],
+  ['Suburb Health Clinic (sample)', 'Level Two', 'clinic', 'Primary care nurse review and medical questions.', 'English, Shona'],
+  ['Family Practice (sample)', 'Level Two', 'General Practitioner', 'Appointments.', 'English'],
+  ['Specialist Mental Health Service (sample)', 'Level Three', 'specialist', 'Psychologists and psychiatrists, by step-up referral.', 'English']
 ];
-const FILT = [['all', 'All'], ['university', 'University counsellors'], ['community', 'Community programmes'], ['clinic', 'Clinics'], ['gp', 'GPs'], ['specialist', 'Specialists']];
+const FILT = [['all', 'All'], ['university', 'University counsellors'], ['community', 'Community programmes'], ['clinic', 'Clinics'], ['General Practitioner', 'General Practitioners'], ['specialist', 'Specialists']];
 let filt = 'all';
 function renderProv() {
   $('#chips').replaceChildren(...FILT.map(([k, n]) => { const b = document.createElement('button'); b.className = 'chip'; b.type = 'button'; b.textContent = n; b.setAttribute('aria-pressed', k === filt); b.onclick = () => { filt = k; renderProv(); }; return b; }));
@@ -172,12 +172,12 @@ $('#resetDemo').onclick = () => { S.referrals = []; $('#f72').checked = $('#f2w'
 
 /* ---------- USSD simulation ---------- */
 const U = { main: ['Safe Bridge\n1. Tips for stress\n2. Talk to someone\n3. Find a service\n4. Emergency help', { 1: 'tips', 2: 'talk', 3: 'find', 4: 'sos' }],
-  tips: ['Tip: breathe in 4, hold 4, out 6. Repeat 5 times.\n0. Back', { 0: 'main' }],
+  tips: ['Tip: breathe in, hold, breathe out. Repeat 5 times.\n0. Back', { 0: 'main' }],
   talk: ['A Peer Navigator will call you within 24 hours (demo).\n0. Back', { 0: 'main' }],
   find: ['1. Counselling\n2. Clinic\n0. Back', { 0: 'main', 1: 'cnsl', 2: 'clin' }],
   cnsl: ['Sample counselling options near you would be listed here.\n0. Back', { 0: 'find' }],
   clin: ['Sample clinic options near you would be listed here.\n0. Back', { 0: 'find' }],
-  sos: ['If in danger, call your local emergency services. A human responder would be alerted (demo).\n0. Back', { 0: 'main' }] };
+  sos: ['If in danger, call your local emergency services. A human responder would be alerted.\n0. Back', { 0: 'main' }] };
 function ussd(k) {
   $('#ussd').textContent = U[k][0];
   $('#ussdKeys').replaceChildren(...Object.keys(U[k][1]).map(n => { const b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.textContent = n; b.onclick = () => ussd(U[k][1][n]); return b; }));
