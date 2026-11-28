@@ -71,7 +71,7 @@ function result() {
   if ($('#rSos')) { $('#rSos').onclick = () => $('#sosDlg').showModal(); $('#sosDlg').showModal(); lockChat(); }
 }
 
-/* ---------- Chat (scripted demo) ---------- */
+/* ---------- Chat (scripted) ---------- */
 const CRISIS = /suicide|kill myself|end my life|harm myself|hurt myself|want to die|being abused|hurting me|unsafe|help now|overdose/i;
 const TIPS = {
   stress: ['That sounds like a lot to carry. Many young people feel this way, and it’s okay to say so.\n\nA few ideas people find helpful: write down what is in your control and what isn’t, take a short walk, or break one task into a 10-minute step.', ['Try a breathing exercise', 'Talk to a person', 'Find support near me']],
@@ -82,7 +82,7 @@ const TIPS = {
   person: ['Of course. In the real service, a Peer Navigator would call you back within 24 hours and make a warm handoff so you never retell your story.\n\nIn this demo, you can try the referral step.', ['Find support near me', 'Back to start']],
   find: ['I can show you counsellors, community programmes, clinics and specialists. A Navigator helps match language and access needs.', ['Open Find support', 'Back to start']],
   calmer: ['I’m glad. Would you like a check-in later to see how you’re doing? It’s your choice.', ['Set up follow-up', 'Back to start']],
-  start: ['Hi, I’m the Safe Bridge demo assistant. I use pre-written replies, can’t diagnose, and can’t replace a person. What’s on your mind?', ['I’m feeling stressed', 'I can’t sleep', 'I feel low', 'Talk to a person', 'Find support near me']]
+  start: ['Hi, I’m the Safe Bridge Assistant. What is on your mind?', ['I’m feeling stressed', 'I can’t sleep', 'I feel low', 'Talk to a person', 'Find support near me']]
 };
 const MAP = { 'I’m feeling stressed': 'stress', 'I can’t sleep': 'sleep', 'I feel low': 'low', 'Try a breathing exercise': 'breathe', 'Try a grounding exercise': 'ground', 'Talk to a person': 'person', 'Find support near me': 'find', 'I feel a bit calmer': 'calmer', 'Back to start': 'start' };
 function add(text, cls) { const d = document.createElement('div'); d.className = 'msg ' + cls; d.textContent = text; $('#log').append(d); $('#log').scrollTop = 1e6; }
