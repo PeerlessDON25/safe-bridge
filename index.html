@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Safe Bridge Pathway — demo prototype</title>
+<title>Safe Bridge Prototype</title>
 <meta name="description" content="Demo prototype of Safe Bridge, an early mental health support and referral pathway for young adults in Zimbabwe.">
 <link rel="icon" href="logo.jpg">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<div class="demo-bar" role="note">Demo prototype. Nothing here is a real service, real AI or clinical advice. Please don’t enter real personal information.</div>
+<div class="demo-bar" role="note">This is a prototype. Nothing here is a real service, real AI or clinical advice. Please don’t enter real personal information.</div>
 
 <header class="top">
   <a class="brand" href="#home"><img src="logo.jpg" alt="" width="40" height="40"><span>Safe Bridge</span></a>
@@ -41,14 +41,14 @@
   <h2>Three ways in</h2>
   <div class="grid3">
     <article class="card peach"><h3>AI Messenger</h3><p>Chat for first guidance, self-help ideas and help finding services.</p><a class="btn small" href="#chat">Try the demo chat</a></article>
-    <article class="card lav"><h3>USSD &amp; call line</h3><p>For basic phones, low data or when you’d rather hear a voice.</p><button class="btn small" data-modal="ussd" type="button">See USSD simulation</button></article>
+    <article class="card lav"><h3>USSD &amp; call line</h3><p>For basic phones, low data or when you would rather hear a voice.</p><button class="btn small" data-modal="ussd" type="button">See USSD simulation</button></article>
     <article class="card mint"><h3>Website &amp; chatbot</h3><p>This site: information, a private check-in and a map of who can help.</p><a class="btn small" href="#checkin">Start check-in</a></article>
   </div>
   <h2>How the pathway works</h2>
   <div class="levels">
     <div class="lvl l0"><b>Level 0</b> Self-help &amp; information</div>
     <div class="lvl l1"><b>Level 1</b> Peer Navigator, university counsellors, community programmes</div>
-    <div class="lvl l2"><b>Level 2</b> Local clinics and GPs</div>
+    <div class="lvl l2"><b>Level 2</b> Local clinics and General Practitioners</div>
     <div class="lvl l3"><b>Level 3</b> Specialists</div>
     <div class="lvl le"><b>Emergency lane</b> A human responder takes over. AI stops.</div>
   </div>
@@ -61,7 +61,7 @@
     <h2>Before we begin</h2>
     <p>This takes about two minutes. It is not a test and cannot diagnose anything.</p>
     <form id="consentForm">
-      <label class="check"><input type="checkbox" required> I understand this is a <b>demo</b> and the AI gives guidance only, not diagnosis or treatment.</label>
+      <label class="check"><input type="checkbox" required> I understand this is a <b>prototype</b> and the AI gives guidance only, not diagnosis or treatment.</label>
       <label class="check"><input type="checkbox" required> I understand that if I may be at risk, a <b>human</b> will be brought in.</label>
       <label class="check"><input type="checkbox" required> I agree my answers stay <b>on this page only</b>. Nothing is saved or sent.</label>
       <button class="btn primary" type="submit">I agree, continue</button>
@@ -79,11 +79,11 @@
 <!-- CHAT -->
 <section id="chat" class="view" hidden>
   <h1>AI support chat</h1>
-  <p class="banner">Demo only. This is a scripted chatbot with pre-written replies. It is not a real AI or a clinical service.</p>
+  <p class="banner">Prototype only. This is a scripted chatbot with pre-written replies. It is not a real AI or a clinical service.</p>
   <div class="chatwrap">
     <div id="log" class="log" role="log" aria-live="polite"></div>
     <div id="quick" class="quick"></div>
-    <form id="chatForm" class="compose"><label for="msg" class="sr">Message</label><input id="msg" autocomplete="off" placeholder="Type here (demo, avoid real details)" maxlength="200"><button class="btn primary" type="submit">Send</button></form>
+    <form id="chatForm" class="compose"><label for="msg" class="sr">Message</label><input id="msg" autocomplete="off" placeholder="Type here (prototype, avoid real details)" maxlength="200"><button class="btn primary" type="submit">Send</button></form>
   </div>
 </section>
 
@@ -102,22 +102,22 @@
     <h2>Your follow-up choices</h2>
     <label class="switch"><input type="checkbox" id="f72"> <span>Check in after 72 hours</span></label>
     <label class="switch"><input type="checkbox" id="f2w"> <span>Check in after 2 weeks</span></label>
-    <p class="note">You choose, and you can turn this off at any time. In this demo, no messages are sent.</p>
+    <p class="note">You choose, and you can turn this off at any time. In this prototype, no messages are sent.</p>
     <button class="btn small" id="previewCheck" type="button">Preview a check-in message</button>
     <div id="checkPrev" class="sms" hidden></div>
   </div>
   <h2>Referral tracker</h2>
   <div id="refs"></div>
-  <button class="btn ghost" id="resetDemo" type="button">Reset demo</button>
+  <button class="btn ghost" id="resetDemo" type="button">Reset prototype</button>
 </section>
 </main>
 
-<footer class="foot"><p>Safe Bridge Pathway · Build Health Global Virtual Summit 2026 · Squad Coral, Case Study 4. Demo prototype with illustrative data.</p></footer>
+<footer class="foot"><p>Safe Bridge Pathway · Build Health Global Virtual Summit 2026 · Squad Coral, Case Study Four.</p></footer>
 
 <dialog id="sosDlg" aria-labelledby="sosT">
   <h2 id="sosT">Get a human now</h2>
   <p>If you or someone else is in danger, contact your local emergency services or go to the nearest hospital.</p>
-  <p class="warn">Demo: this prototype does not place calls. In the pilot, this button would connect you to an on-call human responder (target response: 15 minutes). Add your verified local emergency numbers here before any real use.</p>
+  <p class="warn">This prototype does not place calls. In the pilot, this button would connect you to an on-call human responder (target response: 15 minutes). Add your verified local emergency numbers here before any real use.</p>
   <p>If you’re with someone you trust, tell them how you feel and ask them to stay with you.</p>
   <form method="dialog"><button class="btn primary">Close</button></form>
 </dialog>
@@ -136,7 +136,7 @@
     <label>Preferred language<select id="rLang"><option>English</option><option>Shona</option><option>Ndebele</option></select></label>
     <label>How should we reach you?<select id="rHow"><option>SMS</option><option>WhatsApp</option><option>Voice call</option><option>In person</option></select></label>
     <label class="check"><input type="checkbox" required> I agree to a Navigator sharing my request with this provider (simulated).</label>
-    <p class="note">No contact details are needed in this demo.</p>
+    <p class="note">No contact details are needed in this prototype.</p>
     <div class="row"><button class="btn primary" type="submit">Send request</button><button class="btn ghost" type="button" id="refCancel">Cancel</button></div>
   </form>
 </dialog>
