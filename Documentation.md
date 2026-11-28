@@ -1,9 +1,9 @@
 # Safe Bridge Pathway: Project Brief
 
 **Early mental health support and referral for young adults in Zimbabwe**
-Build Health Global Virtual Summit 2026 · Squad Coral · Case Study 4: *Prevention Before Prescription*
+Build Health Global Virtual Summit 2026 · Squad Coral · Case Study Four: *Prevention Before Prescription*
 
-> **Status:** Pilot proposal and demo prototype. The website in this repository is a clickable demonstration with scripted replies and fictional sample providers. It is not a live service, not a real AI, and not clinical advice.
+> **Status:** Pilot proposal and prototype. The website in this repository is a clickable demonstration with scripted replies and fictional sample providers. It is not a live service, not a real AI, and not clinical advice.
 
 ---
 
@@ -20,13 +20,16 @@ Safe Bridge closes that gap. It is a safe, youth-friendly early support and refe
 
 **The AI provides guidance, not diagnosis, and does not replace professional care.**
 
+See `Disclaimer.md` for responsible usage.
+Before real use: have a clinician and a legal or data-protection adviser review this wording against Zimbabwe's requirements, and add your verified emergency contacts and a feedback contact.
+
 ### Pilot at a glance
 
 | Item | Detail |
 |---|---|
 | Location | Harare, Zimbabwe |
 | Proposed anchor | Prospective partnership with the University of Zimbabwe, supported by youth and community networks |
-| Duration | 6 months |
+| Duration | six months |
 | Baseline research | 150–200 survey participants |
 | Pilot users | 200–300 |
 | Approach | Youth-led, clinician-reviewed, privacy-first, locally relevant |
@@ -288,7 +291,7 @@ The `index.html`, `style.css` and `script.js` files in this repository form a st
 | Find support | Six fictional sample providers, filterable by type, each with a simulated referral request that asks for consent |
 | Follow-up | Opt-in 72-hour and 2-week check-ins, a sample check-in message, a five-step referral tracker, and a reset button |
 
-### Safety behaviour in the demo
+### Safety behaviour in the Prototype
 
 - A "Need help now?" button is visible on every page.
 - If the check-in answer to the safety question is "Yes", or crisis wording is typed into the chat, the chat is paused, input is disabled and a message states that a human should take over. The bot never handles an emergency itself.
